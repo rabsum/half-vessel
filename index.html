@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Half Vessel — True 50% Liquid Volume Game</title>
-  <meta name="description" content="Find true 50% liquid volume inside tapered cones, flasks, and goblets—don't get fooled by half height!">
+  <title>Half Vessel — Liquid Volume Proportion Game</title>
+  <meta name="description" content="Find true 25%, 33%, 50%, 67%, 75%, or mixed 3D liquid volume inside tapered flasks, cones, and tilted vessels.">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230f172a'/%3E%3Cpolygon points='8,7 28,7 22,29 14,29' fill='none' stroke='%2394a3b8' stroke-width='2.2'/%3E%3Cpolygon points='11.5,19 24.5,19 22,29 14,29' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="badge-icon" aria-hidden="true">&#9698;</span><div><h1>Half Vessel</h1><p class="subtitle">True 50% Volume</p></div></div>
+    <div class="brand"><span class="badge-icon" aria-hidden="true">&#9698;</span><div><h1>Half Vessel</h1><p class="subtitle">True 3D Volume</p></div></div>
     <div class="hud-pills" aria-live="polite">
       <span class="pill accent" id="mode-pill">Daily</span>
       <span class="pill">Best <strong id="st-best">-</strong></span>
@@ -19,14 +19,28 @@
     </div>
   </header>
   <main class="wrap">
+    <section class="ratio-bar" role="group" aria-label="Difficulty level">
+      <button type="button" class="diff-btn active" data-diff="normal" aria-pressed="true">Normal</button>
+      <button type="button" class="diff-btn" data-diff="hard" aria-pressed="false">Hard</button>
+      <button type="button" class="diff-btn" data-diff="extreme" aria-pressed="false">Extreme</button>
+    </section>
+    <section class="ratio-bar" role="group" aria-label="Target fill volume">
+      <button type="button" class="ratio-btn" data-fill="0.25" aria-pressed="false">25%</button>
+      <button type="button" class="ratio-btn" data-fill="0.333" aria-pressed="false">1/3</button>
+      <button type="button" class="ratio-btn active" data-fill="0.5" aria-pressed="true">50%</button>
+      <button type="button" class="ratio-btn" data-fill="0.667" aria-pressed="false">2/3</button>
+      <button type="button" class="ratio-btn" data-fill="0.75" aria-pressed="false">75%</button>
+      <button type="button" class="ratio-btn" data-fill="mix" aria-pressed="false">Mix</button>
+    </section>
     <section class="toolbar">
       <button type="button" class="btn" id="btn-mode">Unlimited</button>
       <button type="button" class="btn primary" id="btn-lock">Lock Fill</button>
       <button type="button" class="btn hidden" id="btn-next">Next Vessel</button>
     </section>
     <section class="stage-card">
-      <canvas id="stage" width="460" height="360" role="application" aria-label="Tapered glass vessel. Drag vertically to set the water line at true 50 percent volume."></canvas>
-      <p id="status" class="status" role="status" aria-live="polite">Drag the water level to true 50% volume — wide rims hold far more than narrow stems!</p>
+      <p class="target-banner">Target volume: <strong id="fill-label">50%</strong></p>
+      <canvas id="stage" width="460" height="360" role="application" aria-label="Tapered glass vessel. Drag vertically to set the water line at the target 3D volume."></canvas>
+      <p id="status" class="status" role="status" aria-live="polite">Drag the water level to the target 3D volume — wide rims hold far more than narrow stems!</p>
       <div id="result-box" class="result-box hidden" aria-live="polite"></div>
     </section>
     <section class="stats-bar">
