@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Half Vessel — True 50% Liquid Volume Game</title>
+  <meta name="description" content="Find true 50% liquid volume inside tapered cones, flasks, and goblets—don't get fooled by half height!">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230f172a'/%3E%3Cpolygon points='8,7 28,7 22,29 14,29' fill='none' stroke='%2394a3b8' stroke-width='2.2'/%3E%3Cpolygon points='11.5,19 24.5,19 22,29 14,29' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="badge-icon" aria-hidden="true">&#9698;</span><div><h1>Half Vessel</h1><p class="subtitle">True 50% Volume</p></div></div>
+    <div class="hud-pills" aria-live="polite">
+      <span class="pill accent" id="mode-pill">Daily</span>
+      <span class="pill">Best <strong id="st-best">-</strong></span>
+      <span class="pill">Streak <strong id="st-streak">0</strong></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="toolbar">
+      <button type="button" class="btn" id="btn-mode">Unlimited</button>
+      <button type="button" class="btn primary" id="btn-lock">Lock Fill</button>
+      <button type="button" class="btn hidden" id="btn-next">Next Vessel</button>
+    </section>
+    <section class="stage-card">
+      <canvas id="stage" width="460" height="360" role="application" aria-label="Tapered glass vessel. Drag vertically to set the water line at true 50 percent volume."></canvas>
+      <p id="status" class="status" role="status" aria-live="polite">Drag the water level to true 50% volume — wide rims hold far more than narrow stems!</p>
+      <div id="result-box" class="result-box hidden" aria-live="polite"></div>
+    </section>
+    <section class="stats-bar">
+      <div class="stat"><span class="k">Played</span><strong id="st-played">0</strong></div>
+      <div class="stat"><span class="k">Avg</span><strong id="st-avg">-</strong></div>
+      <button type="button" class="btn" id="btn-share">Share</button>
+    </section>
+  </main>
+  <footer class="foot">Exact rotational frustum volume integration &middot; Offline, zero dependencies.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
